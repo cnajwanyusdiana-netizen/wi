@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bucin Love</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOVE AWAL -->
+  <div class="start-screen" id="startScreen">
+    <div class="love-button" id="loveBtn">💖</div>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown hidden" id="countdown">
+    <h1 id="countText">3</h1>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main hidden" id="main">
+    <div class="rain-container" id="rainContainer"></div>
+
+    <h1 class="text" id="mainText">
+      AKUU SAYANGGG KAMUUUU 💕
+    </h1>
+  </div>
+
+  <script>
+    const loveBtn = document.getElementById("loveBtn");
+    const startScreen = document.getElementById("startScreen");
+    const countdown = document.getElementById("countdown");
+    const countText = document.getElementById("countText");
+    const main = document.getElementById("main");
+    const mainText = document.getElementById("mainText");
+    const rainContainer = document.getElementById("rainContainer");
+
+    const texts = [
+      "AKUU SAYANGGG KAMUUUU 💕",
+      "SELAMAT MALAMM 🌙",
+      "MIMPII INDAHH YAAAA 💖"
+    ];
+
+    // klik love
+    loveBtn.addEventListener("click", () => {
+      startScreen.classList.add("hidden");
+      countdown.classList.remove("hidden");
+
+      let count = 3;
+      countText.innerHTML = count;
+
+      const timer = setInterval(() => {
+        count--;
+
+        if (count > 0) {
+          countText.innerHTML = count;
+        } else {
+          clearInterval(timer);
+
+          countdown.classList.add("hidden");
+          main.classList.remove("hidden");
+
+          startRain();
+          changeText();
+        }
+      }, 1000);
+    });
+
+    // HUJAN LOVE
+    function startRain() {
+      setInterval(() => {
+        const love = document.createElement("div");
+
+        love.classList.add("love");
+        love.innerHTML = "💖";
+
+        love.style.left = Math.random() * window.innerWidth + "px";
+        love.style.fontSize = (20 + Math.random() * 30) + "px";
+        love.style.animationDuration = (3 + Math.random() * 2) + "s";
+
+        rainContainer.appendChild(love);
+
+        setTimeout(() => {
+          love.remove();
+        }, 5000);
+
+      }, 150);
+    }
+
+    // GANTI TEKS SETIAP 3 DETIK
+    function changeText() {
+      let index = 0;
+
+      setInterval(() => {
+        index++;
+
+        if(index >= texts.length){
+          index = 0;
+        }
+
+        mainText.style.opacity = 0;
+
+        setTimeout(() => {
+          mainText.innerHTML = texts[index];
+          mainText.style.opacity = 1;
+        }, 500);
+
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>

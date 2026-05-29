@@ -1,0 +1,120 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  overflow:hidden;
+  min-height:100vh;
+
+  background:
+    linear-gradient(
+      rgba(0,0,0,0.35),
+      rgba(0,0,0,0.35)
+    ),
+    url("foto/foto1.jpeg");
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+
+/* LOVE AWAL */
+.start-screen{
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.love-button{
+  font-size:110px;
+  cursor:pointer;
+  animation:pulse 1.2s infinite;
+}
+
+/* COUNTDOWN */
+.countdown{
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+#countText{
+  color:white;
+  font-size:150px;
+  text-shadow:0 0 20px hotpink;
+}
+
+/* MAIN */
+.main{
+  width:100%;
+  height:100vh;
+  position:relative;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+/* TEXT */
+.text{
+  color:white;
+  font-size:60px;
+  text-shadow:0 0 20px deeppink;
+  transition:0.5s;
+  z-index:2;
+}
+
+/* HUJAN LOVE */
+.rain-container{
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+
+.love{
+  position:absolute;
+  top:-50px;
+  animation:fall linear forwards;
+}
+
+/* ANIMASI */
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+  }
+}
+
+@keyframes pulse{
+  0%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.2);
+  }
+
+  100%{
+    transform:scale(1);
+  }
+}
+
+.hidden{
+  display:none;
+}
